@@ -1,6 +1,55 @@
 # 拆书总工 · novel-deconstruct-master
 
-小说/网文拆解 Agent 工作台：**结构化抽取 + 证据账本 + 多视角复核 + 可重跑的机器门禁**。目标是让结论可回查、过程可恢复、报告能转化为写作决策，而不是生成一篇主观读后感。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/release-v2.3.0-blue.svg)](https://github.com/zeno-Tse/novel-deconstruct-master/releases/tag/v2.3.0)
+[![Python](https://img.shields.io/badge/python-3.7%2B-brightgreen.svg)](scripts/chaishu.py)
+[![Tests](https://img.shields.io/badge/tests-77%20passed-brightgreen.svg)](tests/run_tests.py)
+
+**让 AI 拆书从「写一篇读后感」变成「做一次可回查的取证」。**
+
+给它一本书的正文，它产出逐章事实层、跨章证据账本、六道机器门禁和一份每条结论都能回到原文某一章的报告。
+
+- **你拿到什么**：逐章 JSON + 聚合报告 + CSV 表 + `gate` 通过记录，不是一段散文。
+- **它凭什么可靠**：引文必须精确命中原文（2–25 个非空白字符，近似命中不算）、原文与逐章与索引三级 SHA-256 绑定（改一个字就失效）、冲突必须写进报告否则门禁阻断。
+- **成本**：Python 3.7+ 标准库，零第三方依赖，零 API Key。脚本负责确定性与校验，LLM 负责阅读与判断，两者不互相冒充。
+
+## English
+
+An evidence-backed deconstruction workbench for Chinese web novels and novels. It turns "have an AI write a book review" into a reproducible, auditable analysis pipeline: deterministic chapter indexing with SHA-256 binding, a per-chapter structured fact layer, a claim ledger with evidence grades, exact-quote verification, and six machine quality gates. Everything is standard-library Python; the LLM reads and judges, the script indexes, cross-checks and blocks.
+
+Keywords: novel analysis, book deconstruction, Chinese web novel, webnovel teardown, story structure analysis, LLM agent skill, evidence ledger, quality gates.
+
+## 真实输出（不是示意）
+
+```text
+$ python3 scripts/chaishu.py profile --out 拆文库/书名
+体检 1 章 → metrics.md｜平均章长 98.0｜对话占比 0.102｜章末有钩率 1.0
+
+$ python3 scripts/chaishu.py verify --out 拆文库/书名 --analysis \
+    --report 拆文库/书名/拆文报告.md --claims assets/claims.example.json
+引文回查：28 条（claims+报告+逐章）｜精确 28｜近似但不通过 0｜未命中/不合规 0 → PASS
+
+$ python3 scripts/chaishu.py gate --out 拆文库/书名 --report 拆文库/书名/拆文报告.md
+  门3：0 条 C 级冲突已全部并列呈现 ✓
+质检（第1–1章 / 全书1章）→ PASS
+```
+
+`PASS` 的含义是：引文在原文里找得到、字段类型合法、冲突已披露、报告模板没缺块。它**不**证明"这段原文真的支持这个文学判断"——那是人的活，报告里必须标出来。
+
+## 和「让 AI 写读后感」差在哪
+
+| | 一键读后感 | 本方案 |
+|---|---|---|
+| 结论能不能回查 | 不能，全靠模型口气 | 每条关键事实挂章节定位，引文机器逐字回查 |
+| 改稿后旧结论 | 静默失效，没人知道 | 原文/逐章/索引 hash 绑定，改一个字 `verify` 就过期，`gate` 拒绝复用 |
+| 遇到矛盾的伏笔、设定 | 被模型自动抹平 | 进 `conflicts.json`，必须在报告里并列披露，否则阻断 |
+| 覆盖范围 | 常把前 3 章说成全书 | 范围写死传参，报告必须声明实际分析了哪些章 |
+
+## 适用 / 不适用
+
+**适合**：开篇值不值得追、学一本的写法、给作品做结构诊断、跨章查设定崩坏、几本书做机制对比、把拆解结果交给团队复用。
+
+**不适合**：指望它直接写出一段可发布的书评或推荐文案（它只做拆解，不代写）；只想听一句"这书好不好看"；没有正文只有书名的场合（会降级并明确说哪些结论没正文支撑）；想拿它续写或仿写同款正文（明确不做）。
 
 ## 项目结构
 
