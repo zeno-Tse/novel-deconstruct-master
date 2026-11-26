@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "<由总控在本次运行中生成>",
+  "status": "INTAKE",
+  "source": {
+    "name": "<源文件名>",
+    "sha256": "<从 meta.json 读取>",
+    "chapter_count": 1
+  },
+  "scope": [1, 1],
+  "mode": "standard",
+  "independence": "not_started",
+  "agents": [
+    {
+      "role": "L1_EXTRACTOR",
+      "agent_id": null,
+      "context_isolated": false,
+      "status": "pending",
+      "task_packet": "agent_tasks/l1-window-01.json",
+      "output_files": []
+    },
+    {
+      "role": "A_STRUCTURE",
+      "agent_id": null,
+      "context_isolated": false,
+      "status": "pending",
+      "task_packet": "agent_tasks/a-window-01.json",
+      "output_files": []
+    },
+    {
+      "role": "B_CONTINUITY",
+      "agent_id": null,
+      "context_isolated": false,
+      "status": "pending",
+      "task_packet": "agent_tasks/b-window-01.json",
+      "output_files": []
+    },
+    {
+      "role": "C_READER",
+      "agent_id": null,
+      "context_isolated": false,
+      "status": "pending",
+      "task_packet": "agent_tasks/c-window-01.json",
+      "output_files": []
+    },
+    {
+      "role": "RED_TEAM",
+      "agent_id": null,
+      "context_isolated": false,
+      "status": "pending",
+      "task_packet": "agent_tasks/red-team.json",
+      "output_files": []
+    }
+  ],
+  "completed_chapters": [],
+  "pending_chapters": [],
+  "blocking_issues": [],
+  "last_checkpoint": null,
+  "next_action": "建立章节库并人工抽查切章结果",
+  "notes": [
+    "示例中的尖括号内容必须在实际运行时替换；不得把占位符当作已执行记录。",
+    "只有 agent_id、context_isolated 与实际输出均可审计时，才可标为独立 Agent 复核。"
+  ]
+}

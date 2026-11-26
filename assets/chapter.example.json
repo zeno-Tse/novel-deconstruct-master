@@ -1,0 +1,176 @@
+{
+ "no": 1,
+ "title": "第1章 夜行",
+ "chars": 98,
+ "chapter_outline": "林昭在血泊中醒来，摸黑逃到巷口，撞见紫袍人，对方认出他并放他离开。",
+ "functions": [
+  {
+   "code": "A",
+   "ratio": 0.42,
+   "summary": "醒来、撑墙、握刀，一连串求生动作",
+   "locator": "ch=001|L=2-6|q=\"他撑着墙站起来\""
+  },
+  {
+   "code": "Q",
+   "ratio": 0.18,
+   "summary": "自问与对方开口，全章仅两处对话",
+   "locator": "ch=001|L=3|q=\"这是哪儿？\""
+  },
+  {
+   "code": "E",
+   "ratio": 0.2,
+   "summary": "听到脚步声后的紧绷感，靠指节与呼吸写",
+   "locator": "ch=001|L=6|q=\"指节发白\""
+  },
+  {
+   "code": "K",
+   "ratio": 0.2,
+   "summary": "紫袍人出现并点名，身份悬念卡点",
+   "locator": "ch=001|L=8|q=\"穿紫袍\""
+  }
+ ],
+ "conflict": {
+  "want": "活着离开这条空巷",
+  "obstacle": "失血、道路不明、门外来人身份不明",
+  "cost": "被抓回去＝死",
+  "escalation": "由\"逃\"变为\"被识别\"，矛盾从生存升级为身份",
+  "locator": "ch=001|q=\"血还在流\""
+ },
+ "shuang": {
+  "setup": {
+   "chars": 40,
+   "how": "以流血与空巷压住，不给任何解释",
+   "locator": "ch=001|q=\"声音在空巷里撞了一下，就散了\""
+  },
+  "release": {
+   "chars": 12,
+   "how": "不靠武力，靠一句认出对方的话反向掌握主动",
+   "locator": "ch=001|q=\"原来是你\""
+  },
+  "reaction": {
+   "ratio": null,
+   "how": "无围观，只有对方的沉默",
+   "locator": "ch=001|q=\"门开了\""
+  },
+  "link": {
+   "how": "对方的身份与\"为什么放他走\"成为下一章驱动力",
+   "locator": "ch=001|q=\"原来是你\""
+  },
+  "has_shuang": true
+ },
+ "info": {
+  "new": [
+   "主角重伤且不知身在何处",
+   "存在一个认识他的紫袍人"
+  ],
+  "hidden": [
+   "主角为何受伤、被谁所伤（读者与主角均不知）"
+  ],
+  "mislead": [],
+  "reveal": []
+ },
+ "hook_tail": {
+  "type": "对话卡点",
+  "quote": "原来是你",
+  "strength": "强",
+  "question": "紫袍人是谁，为什么认出他之后反而放他走",
+  "locator": "ch=001|L=9|q=\"原来是你\""
+ },
+ "events": [
+  {
+   "what": "林昭在巷口被紫袍人认出",
+   "choice": "先开口叫破对方身份，而不是转身逃",
+   "result": "对方没有动手，放他离开",
+   "state": "由\"被追捕的伤者\"变为\"被某个势力记住的人\"",
+   "next": "紫袍人为什么认得他、为什么放他走",
+   "locator": "ch=001|q=\"原来是你\""
+  }
+ ],
+ "character_delta": [
+  {
+   "id": "char-linzhao",
+   "before": "重伤昏迷、被动",
+   "trigger": "听见脚步声与门开",
+   "after": "主动开口、握住断刀",
+   "reversible": false,
+   "locator": "ch=001|q=\"攥紧手里那截断刀\""
+  }
+ ],
+ "new_entities": [
+  {
+   "id": "char-linzhao",
+   "type": "人物",
+   "name": "林昭",
+   "aliases": [],
+   "locator": "ch=001|L=2|q=\"林昭睁开眼\""
+  },
+  {
+   "id": "char-zipao",
+   "type": "人物",
+   "name": "紫袍人",
+   "aliases": [],
+   "locator": "ch=001|L=8|q=\"穿紫袍\""
+  },
+  {
+   "id": "item-duandao",
+   "type": "物品",
+   "name": "断刀",
+   "aliases": [],
+   "locator": "ch=001|q=\"那截断刀\""
+  }
+ ],
+ "clues": [
+  {
+   "id": "clue-zipao-identity",
+   "state": "出现",
+   "what": "紫袍人认识主角，但未交代关系",
+   "payoff_chapter": null,
+   "locator": "ch=001|q=\"原来是你\""
+  },
+  {
+   "id": "clue-duandao",
+   "state": "出现",
+   "what": "断刀从何而来、断口何致",
+   "payoff_chapter": null,
+   "locator": "ch=001|q=\"那截断刀\""
+  }
+ ],
+ "assets": [
+  {
+   "type": "梗",
+   "q": "原来是你",
+   "setup": "把主角放在完全被动、无信息的位置",
+   "burst": "主角先认出对方，一句话把主动权拿回来",
+   "sublime": "不给对方反应，只留沉默与开门",
+   "follow": "对方的身份变成下一章的目标",
+   "portable": "<弱势主角>在<绝境>中先认出<未知强者>，用一句称呼换取一次不被杀"
+  },
+  {
+   "type": "句式",
+   "q": "声音在空巷里撞了一下，就散了",
+   "portable": "用\"声音撞一下就走\"写空旷与孤立，替代\"四周寂静无声\""
+  }
+ ],
+ "voice": [
+  {
+   "feature": "全章以 ≤15 字短句为主，段落即句子",
+   "example_locator": "ch=001|q=\"门开了\"",
+   "function": "把阅读速度压成\"一格一格\"，制造悬停感"
+  },
+  {
+   "feature": "感官以触觉与听觉为主，视觉仅一次（紫袍颜色）",
+   "example_locator": "ch=001|q=\"指节发白\"",
+   "function": "失血者的感官退化，增强不可靠叙述"
+  }
+ ],
+ "inference": [
+  {
+   "claim": "本章用\"感官退化\"替代环境描写，是为了让读者与主角同样看不清处境",
+   "confidence": "I2",
+   "evidence": [
+    "ch=001|q=\"声音在空巷里撞了一下，就散了\"",
+    "ch=001|q=\"指节发白\""
+   ]
+  }
+ ]
+}

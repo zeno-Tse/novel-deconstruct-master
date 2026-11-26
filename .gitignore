@@ -1,0 +1,16 @@
+# 运行产物：拆文库、复读目录、归档、导出结果都不入库
+拆文库/
+复读/
+_archive/
+*.csv
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/

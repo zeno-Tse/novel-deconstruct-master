@@ -1,0 +1,35 @@
+{
+  "claims": [
+    {
+      "id": "claim-hook-001",
+      "scope": [1, 1],
+      "kind": "fact",
+      "statement": "林昭在章末说出‘原来是你’，对紫袍人表现出识别。",
+      "confidence": "F",
+      "evidence": [
+        {"chapter": 1, "quote": "原来是你"}
+      ],
+      "counterevidence": [],
+      "alternative_explanations": ["这句话也可能是试探，而不是确认身份"],
+      "falsifier": "若同章上下文显示该句为反问或刻意诈称，则需改写事实命题。",
+      "source": "novel_text",
+      "external_evidence": []
+    },
+    {
+      "id": "claim-sensory-pressure-001",
+      "scope": [1, 1],
+      "kind": "interpretation",
+      "statement": "本章用听觉与身体触觉共同传递不确定和紧张感。",
+      "confidence": "I2",
+      "evidence": [
+        {"chapter": 1, "quote": "声音在空巷里撞了一下"},
+        {"chapter": 1, "quote": "指节发白"}
+      ],
+      "counterevidence": [],
+      "alternative_explanations": ["也可能只是局部感官描写，未必构成全章主导策略"],
+      "falsifier": "若全章其他段落主要由视觉和解释性叙述支配，则该概括应降级。",
+      "source": "novel_text",
+      "external_evidence": []
+    }
+  ]
+}

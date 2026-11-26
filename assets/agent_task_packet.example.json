@@ -1,0 +1,14 @@
+{
+  "task_id": "bookA-window03-structure",
+  "run_id": "<由总控在本次运行中生成>",
+  "role": "A_STRUCTURE",
+  "source_corpus_sha256": "<从 meta.json 读取，不得编造>",
+  "chapter_scope": [21, 30],
+  "input_files": ["chapters/0021.txt", "...", "chapters/0030.txt"],
+  "allowed_references": ["references/01-chapter-schema.md", "references/02-crosscheck.md"],
+  "output_file": "通道A/窗口03.json",
+  "must_include": ["claim_id", "locator", "alternative_explanation", "falsifier"],
+  "must_not_read": ["通道B", "通道C", "red_team", "other_agent_outputs"],
+  "uncertainty_policy": "unknown_is_allowed",
+  "independence": "独立新上下文；若无法证明则改标 sequential_review"
+}
